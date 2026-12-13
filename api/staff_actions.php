@@ -419,7 +419,6 @@ function renderStaffRows(array $staff, bool $canManage = false): void
                                     <?php echo $member['is_active'] ? 'Deactivate' : 'Activate'; ?>
                                 </button>
                             <?php endif; ?>
-                            <?php if ($isAdminRole): ?>
                                 <button onclick="openStaffFeedbackModal(<?php echo $member['id']; ?>)">
                                     <i class="fas fa-star"></i> View Feedback
                                 </button>

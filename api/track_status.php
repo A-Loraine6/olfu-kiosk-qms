@@ -193,6 +193,7 @@ if (in_array($ticket['status'], $finalStatuses, true)) {
 }
 
 $today = date('Y-m-d');
+$laneWindowCount = 1;
 
 if ($ticket['status'] === 'waiting') {
     $aheadSql = "
@@ -204,8 +205,6 @@ if ($ticket['status'] === 'waiting') {
     ";
     $aheadTypes = 'is';
     $aheadParams = [(int) $ticket['office_id'], $today];
-    $laneWindowCount = 1;
-
     if ($ticket['queue_mode'] === 'service-based') {
         $serviceName = (string) ($ticket['transaction_type'] ?? '');
         $windowNumbers = [];

@@ -15,3 +15,4 @@ if (!defined('DB_HOST')) {
     http_response_code(500);
     exit('Application configuration is unavailable.');
 }
+

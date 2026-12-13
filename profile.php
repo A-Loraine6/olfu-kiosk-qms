@@ -286,21 +286,12 @@ function buildDiffHtml(array $before, array $after): string
                                     </div>
                                 </div>
 
-                                <div class="security-info-bar">
-                                    <i class="fas fa-info-circle"></i>
-                                    <?php if (!empty($_SESSION['must_change_password'])): ?>
-                                        Your password was reset by an administrator or department head. Please create a new strong password now.
-                                    <?php else: ?>
-                                        Use at least 8 characters with uppercase, lowercase, numbers, and a special character for a strong password.
-                                    <?php endif; ?>
-                                </div>
-
-                                <div class="profile-edit-form">
+                                <div class="profile-edit-form security-password-card">
+                                    <h4 class="security-card-title">Change password</h4>
                                     <div class="form-group">
                                         <label for="current_password">Current Password <span class="required">*</span></label>
                                         <div class="input-pw-wrap">
-                                            <input type="password" id="current_password" placeholder="Enter your current password"
-                                                >
+                                            <input type="password" id="current_password" placeholder="Enter your current password">
                                             <button type="button" class="btn-pw-toggle" onclick="togglePw('current_password', this)">
                                                 <i class="fas fa-eye"></i>
                                             </button>
@@ -316,12 +307,6 @@ function buildDiffHtml(array $before, array $after): string
                                                     <i class="fas fa-eye"></i>
                                                 </button>
                                             </div>
-                                            <div class="pw-strength-wrap" id="pwStrengthWrap" style="display:none;">
-                                                <div class="pw-strength-bar">
-                                                    <div class="pw-strength-fill" id="pwStrengthFill"></div>
-                                                </div>
-                                                <span class="pw-strength-label" id="pwStrengthLabel"></span>
-                                            </div>
                                             <ul class="pw-checklist" id="pwChecklist" aria-live="polite">
                                                 <li data-rule="length"><i class="far fa-circle"></i> At least 8 characters</li>
                                                 <li data-rule="lowercase"><i class="far fa-circle"></i> One lowercase letter</li>
@@ -329,6 +314,12 @@ function buildDiffHtml(array $before, array $after): string
                                                 <li data-rule="number"><i class="far fa-circle"></i> One number</li>
                                                 <li data-rule="special"><i class="far fa-circle"></i> One special character</li>
                                             </ul>
+                                            <div class="pw-strength-wrap" id="pwStrengthWrap" style="display:none;">
+                                                <div class="pw-strength-bar">
+                                                    <div class="pw-strength-fill" id="pwStrengthFill"></div>
+                                                </div>
+                                                <span class="pw-strength-label" id="pwStrengthLabel"></span>
+                                            </div>
                                         </div>
                                         <div class="form-group">
                                             <label for="confirm_password">Confirm New Password <span class="required">*</span></label>

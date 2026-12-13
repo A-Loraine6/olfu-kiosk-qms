@@ -179,6 +179,7 @@ function login($db, string $email, string $password, string $csrf): array
 
     resetLoginAttempts($db, $identifiers);
     rehashPasswordIfNeeded($db, $user, $password);
+
     establishSession($user);
 
     logActivity(

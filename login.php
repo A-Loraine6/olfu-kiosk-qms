@@ -14,6 +14,7 @@ if (isLoggedIn()) {
 }
 
 $error = '';
+$notice = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrf     = requestString($_POST, 'csrf_token', 255, true) ?? '';
@@ -32,8 +33,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 : 'dashboard.php';
             header('Location: ' . $destination);
             exit;
+        } else {
+            $error = $result['message'];
         }
-        $error = $result['message'];
     }
 }
 
@@ -83,35 +85,35 @@ $csrf_token = getCsrfToken();
             </div>
 
             <form method="POST" novalidate>
-                <input type="hidden" name="csrf_token"
-                    value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
+                    <input type="hidden" name="csrf_token"
+                        value="<?php echo htmlspecialchars($csrf_token, ENT_QUOTES, 'UTF-8'); ?>">
 
-                <div class="form-group">
-                    <label for="email"><i class="fas fa-envelope"></i>Email Address</label>
-                    <input type="email" id="email" name="email"
-                        required maxlength="254"
-                        placeholder="Enter your email address">
-                </div>
-
-                <div class="form-group">
-                    <label for="password"><i class="fas fa-lock"></i>Password</label>
-                    <div class="input-wrap">
-                        <input type="password" id="password" name="password"
-                            required minlength="8"
-                            placeholder="Enter your password">
-                        <button type="button" class="pwd-toggle"
-                            onclick="togglePwd('password', this)">
-                            <i class="fas fa-eye"></i>
-                        </button>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i>Email Address</label>
+                        <input type="email" id="email" name="email"
+                            required maxlength="254"
+                            placeholder="Enter your email address">
                     </div>
-                    <div class="forgot-password-row">
-                        <a href="forgot_password.php">Forgot password?</a>
-                    </div>
-                </div>
 
-                <button type="submit" class="btn-submit">
-                    Sign In
-                </button>
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i>Password</label>
+                        <div class="input-wrap">
+                            <input type="password" id="password" name="password"
+                                required minlength="8"
+                                placeholder="Enter your password">
+                            <button type="button" class="pwd-toggle"
+                                onclick="togglePwd('password', this)">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="forgot-password-row">
+                            <a href="forgot_password.php">Forgot password?</a>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        Sign In
+                    </button>
             </form>
 
         </div>
@@ -121,6 +123,10 @@ $csrf_token = getCsrfToken();
     <?php if ($error): ?>
         <script>
             window.loginToast = <?php echo json_encode(['message' => $error, 'type' => 'error'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+        </script>
+    <?php elseif ($notice): ?>
+        <script>
+            window.loginToast = <?php echo json_encode(['message' => $notice, 'type' => 'success'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
         </script>
     <?php endif; ?>
 

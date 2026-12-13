@@ -9,3 +9,5 @@ qms-backups/
 migrations/
 migrations/backfill_ticket_student_levels.sql
 PROJECT_OVERVIEW.md
+!migrations/
+migrations/*

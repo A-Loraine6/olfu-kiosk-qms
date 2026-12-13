@@ -526,6 +526,7 @@ async function submitResetPassword() {
   }
 }
 
+
 async function submitDeleteStaff() {
   setBtnLoading("deleteStaffBtn", true, '<i class="fas fa-trash"></i> Delete');
   const data = await ajax({
